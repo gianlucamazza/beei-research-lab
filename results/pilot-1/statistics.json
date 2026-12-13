@@ -1,0 +1,1204 @@
+{
+  "protocol": "beei-pilot-1",
+  "sources": {
+    "coin": {
+      "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/btc.csv",
+      "source": "Coin Metrics Community, CC BY-NC 4.0",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+      "reference_vintage": true
+    },
+    "ember": {
+      "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "source": "Ember Yearly Electricity Data, CC BY 4.0",
+      "sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "reference_vintage": true
+    },
+    "eiaapi": {
+      "url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=DEMO_KEY&frequency=monthly&data%5B0%5D=price&facets%5Bstateid%5D%5B%5D=US&facets%5Bsectorid%5D%5B%5D=IND&start=2010-01&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=asc&length=500",
+      "source": "EIA-861M, US industrial retail average, cents/kWh",
+      "sha256": "719c7aa9492cee2311e4b772c11fdd5dd20a5256350424812489aac1bfa48268",
+      "reference_vintage": true
+    },
+    "mempool": {
+      "url": "https://mempool.space/api/v1/mining/hashrate/1y",
+      "sha256": "6dfc77708c589ce49ea285f4d5b0328dc1ade0e283cffe01e954bd7f54f163cd",
+      "reference_vintage": true
+    },
+    "blockchain": {
+      "url": "https://api.blockchain.info/charts/hash-rate?timespan=1year&format=json",
+      "sha256": "c07917b1829c0c52c8979a4c68c4fbdb5537a2da9a4ac31370bf6b3a8f8d5ae9",
+      "reference_vintage": true
+    }
+  },
+  "coverage": {
+    "market_complete_start": "2010-07-18",
+    "market_complete_end": "2026-05-23",
+    "market_complete_rows": 5789,
+    "weekly_origins": 822,
+    "weekly_first": "2010-08-16",
+    "weekly_last": "2026-05-11"
+  },
+  "recent": {
+    "latest_complete_end": "2026-12-12",
+    "hashrate_eh_s_30d": 986.6261478480454,
+    "common_window_end": "2026-12-08",
+    "mempool_common_eh_s": 982.3612259777133,
+    "blockchain_common_eh_s": 987.2805090118285,
+    "world_2025_gross_demand_twh": 31984.537,
+    "scenario_sensitivity": {
+      "low": {
+        "joules_per_th": 20,
+        "pue": 1.05,
+        "gw": 20.719149104808956,
+        "annualized_twh": 181.49974615812644,
+        "pct_of_2025_world_gross_demand": 0.5674609144979227
+      },
+      "illustrative_2024_asic": {
+        "joules_per_th": 28.2,
+        "pue": 1.1,
+        "gw": 30.605143106246373,
+        "annualized_twh": 268.1010536107182,
+        "pct_of_2025_world_gross_demand": 0.8382208365583601
+      },
+      "high": {
+        "joules_per_th": 35,
+        "pue": 1.2,
+        "gw": 41.43829820961791,
+        "annualized_twh": 362.9994923162529,
+        "pct_of_2025_world_gross_demand": 1.1349218289958454
+      }
+    }
+  },
+  "world_annual_gross_twh": {
+    "2010": 21327.265,
+    "2011": 22037.036,
+    "2012": 22584.881,
+    "2013": 23236.415,
+    "2014": 23804.457,
+    "2015": 24063.494,
+    "2016": 24739.211,
+    "2017": 25486.18,
+    "2018": 26508.619,
+    "2019": 26917.782,
+    "2020": 26821.738,
+    "2021": 28365.252,
+    "2022": 29021.601,
+    "2023": 29828.022,
+    "2024": 31120.779,
+    "2025": 31984.537
+  },
+  "granger_hac": [
+    {
+      "regime": "through_2017",
+      "direction": "price_to_hash",
+      "n": 380,
+      "wald": 15.48930977066645,
+      "p_nominal": 0.00378688218142307,
+      "p_holm": 0.02272129308853842
+    },
+    {
+      "regime": "through_2017",
+      "direction": "hash_to_price",
+      "n": 380,
+      "wald": 4.705981615066392,
+      "p_nominal": 0.31881697669495596,
+      "p_holm": 0.8869223604609
+    },
+    {
+      "regime": "2018_2022",
+      "direction": "price_to_hash",
+      "n": 256,
+      "wald": 12.290771339236054,
+      "p_nominal": 0.015315056000283928,
+      "p_holm": 0.07657528000141964
+    },
+    {
+      "regime": "2018_2022",
+      "direction": "hash_to_price",
+      "n": 256,
+      "wald": 2.228267419755624,
+      "p_nominal": 0.693857566781397,
+      "p_holm": 0.8869223604609
+    },
+    {
+      "regime": "2023_onward",
+      "direction": "price_to_hash",
+      "n": 171,
+      "wald": 6.960065886432232,
+      "p_nominal": 0.13801366963288791,
+      "p_holm": 0.5520546785315517
+    },
+    {
+      "regime": "2023_onward",
+      "direction": "hash_to_price",
+      "n": 171,
+      "wald": 4.919658803238124,
+      "p_nominal": 0.2956407868203,
+      "p_holm": 0.8869223604609
+    }
+  ],
+  "longrun": [
+    {
+      "regime": "through_2017",
+      "n": 385,
+      "adf_p": {
+        "price": {
+          "level": 0.10274366343716518,
+          "difference": 6.135437454285377e-09
+        },
+        "proxy": {
+          "level": 0.6357688469628561,
+          "difference": 0.00035698112020212134
+        }
+      },
+      "i1_gate": true,
+      "eg_stat": -2.4435162879260046,
+      "eg_p_nominal": 0.3045312860563797,
+      "vecm": null
+    },
+    {
+      "regime": "2018_2022",
+      "n": 261,
+      "adf_p": {
+        "price": {
+          "level": 0.827316993998046,
+          "difference": 2.2849615499102865e-10
+        },
+        "proxy": {
+          "level": 0.12274235460674643,
+          "difference": 1.2375179140191236e-08
+        }
+      },
+      "i1_gate": true,
+      "eg_stat": -1.8753666941363802,
+      "eg_p_nominal": 0.592446290833327,
+      "vecm": null
+    },
+    {
+      "regime": "2023_onward",
+      "n": 176,
+      "adf_p": {
+        "price": {
+          "level": 0.843573819288522,
+          "difference": 9.054549001030145e-06
+        },
+        "proxy": {
+          "level": 0.9117916110205256,
+          "difference": 1.4611040785066676e-10
+        }
+      },
+      "i1_gate": true,
+      "eg_stat": -2.44778227654432,
+      "eg_p_nominal": 0.302570892414599,
+      "vecm": null
+    }
+  ],
+  "forecasts": {
+    "target": {
+      "before_2023": {
+        "start": "2013-08-12",
+        "end": "2022-12-26",
+        "market_vs_mean": {
+          "n": 490,
+          "rmse_baseline": 0.11237789957670352,
+          "rmse_candidate": 0.11261245746713376,
+          "incremental_r2": -0.004178805241724648,
+          "mean_loss_improvement": -5.2773263515351214e-05,
+          "loss_improvement_ci95": [
+            -0.0008684902174419621,
+            0.0006984731366707182
+          ],
+          "candidate_sign_accuracy": 0.5204081632653061,
+          "baseline_sign_accuracy": 0.5306122448979592
+        },
+        "network_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.11261245746713376,
+          "rmse_candidate": 0.11285736405879518,
+          "incremental_r2": -0.004354276700149651,
+          "mean_loss_improvement": -5.521904551242377e-05,
+          "loss_improvement_ci95": [
+            -0.0008015514970519333,
+            0.0005020592392055176
+          ],
+          "candidate_sign_accuracy": 0.5102040816326531,
+          "baseline_sign_accuracy": 0.5204081632653061
+        },
+        "energy_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.11261245746713376,
+          "rmse_candidate": 0.11348127673764585,
+          "incremental_r2": -0.01548977466778334,
+          "mean_loss_improvement": -0.00019643459321914863,
+          "loss_improvement_ci95": [
+            -0.0009330232498188241,
+            0.0004049403628055272
+          ],
+          "candidate_sign_accuracy": 0.5408163265306123,
+          "baseline_sign_accuracy": 0.5204081632653061
+        },
+        "energy_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.11285736405879518,
+          "rmse_candidate": 0.11348127673764585,
+          "incremental_r2": -0.011087221138958991,
+          "mean_loss_improvement": -0.00014121554770672495,
+          "loss_improvement_ci95": [
+            -0.00036296412455192283,
+            7.675631043986275e-05
+          ],
+          "candidate_sign_accuracy": 0.5408163265306123,
+          "baseline_sign_accuracy": 0.5102040816326531
+        },
+        "spread_vs_energy": {
+          "n": 490,
+          "rmse_baseline": 0.11348127673764585,
+          "rmse_candidate": 0.11529196223024701,
+          "incremental_r2": -0.03216620433499684,
+          "mean_loss_improvement": -0.0004142363848945435,
+          "loss_improvement_ci95": [
+            -0.0015118353607427714,
+            0.0007046439362079275
+          ],
+          "candidate_sign_accuracy": 0.536734693877551,
+          "baseline_sign_accuracy": 0.5408163265306123
+        },
+        "spread_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.11285736405879518,
+          "rmse_candidate": 0.11529196223024701,
+          "incremental_r2": -0.0436100592946187,
+          "mean_loss_improvement": -0.0005554519326012682,
+          "loss_improvement_ci95": [
+            -0.0016183993576125732,
+            0.0005886240603291466
+          ],
+          "candidate_sign_accuracy": 0.536734693877551,
+          "baseline_sign_accuracy": 0.5102040816326531
+        }
+      },
+      "terminal_2023_onward": {
+        "start": "2023-01-02",
+        "end": "2026-05-11",
+        "market_vs_mean": {
+          "n": 176,
+          "rmse_baseline": 0.06653940909618329,
+          "rmse_candidate": 0.06624860362734007,
+          "incremental_r2": 0.00872174854272334,
+          "mean_loss_improvement": 3.86154802968218e-05,
+          "loss_improvement_ci95": [
+            -0.00016748210279869316,
+            0.00025171232434396024
+          ],
+          "candidate_sign_accuracy": 0.5284090909090909,
+          "baseline_sign_accuracy": 0.5170454545454546
+        },
+        "network_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.06624860362734007,
+          "rmse_candidate": 0.06647294209507498,
+          "incremental_r2": -0.006784091905277512,
+          "mean_loss_improvement": -2.977454820277429e-05,
+          "loss_improvement_ci95": [
+            -0.00018868225260614774,
+            0.00012293286058893252
+          ],
+          "candidate_sign_accuracy": 0.5568181818181818,
+          "baseline_sign_accuracy": 0.5284090909090909
+        },
+        "energy_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.06624860362734007,
+          "rmse_candidate": 0.06630764671410519,
+          "incremental_r2": -0.0017832646778694894,
+          "mean_loss_improvement": -7.826530190167986e-06,
+          "loss_improvement_ci95": [
+            -0.00016763042556152452,
+            0.00014597139369974872
+          ],
+          "candidate_sign_accuracy": 0.5397727272727273,
+          "baseline_sign_accuracy": 0.5284090909090909
+        },
+        "energy_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.06647294209507498,
+          "rmse_candidate": 0.06630764671410519,
+          "incremental_r2": 0.00496712976259317,
+          "mean_loss_improvement": 2.19480180126063e-05,
+          "loss_improvement_ci95": [
+            -7.609924691508588e-05,
+            0.00014426052165621408
+          ],
+          "candidate_sign_accuracy": 0.5397727272727273,
+          "baseline_sign_accuracy": 0.5568181818181818
+        },
+        "spread_vs_energy": {
+          "n": 176,
+          "rmse_baseline": 0.06630764671410519,
+          "rmse_candidate": 0.06586081058256249,
+          "incremental_r2": 0.013432253342271827,
+          "mean_loss_improvement": 5.90576421704102e-05,
+          "loss_improvement_ci95": [
+            -5.853232672290349e-05,
+            0.0001621653970849056
+          ],
+          "candidate_sign_accuracy": 0.5568181818181818,
+          "baseline_sign_accuracy": 0.5397727272727273
+        },
+        "spread_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.06647294209507498,
+          "rmse_candidate": 0.06586081058256249,
+          "incremental_r2": 0.018332663359509893,
+          "mean_loss_improvement": 8.100566018301645e-05,
+          "loss_improvement_ci95": [
+            -6.31984523808903e-05,
+            0.00024608199994957035
+          ],
+          "candidate_sign_accuracy": 0.5568181818181818,
+          "baseline_sign_accuracy": 0.5568181818181818
+        }
+      }
+    },
+    "target_hash": {
+      "before_2023": {
+        "start": "2013-08-12",
+        "end": "2022-12-26",
+        "market_vs_mean": {
+          "n": 490,
+          "rmse_baseline": 0.0742789496933049,
+          "rmse_candidate": 0.07182618660670091,
+          "incremental_r2": 0.06495155859042201,
+          "mean_loss_improvement": 0.0003583612850798969,
+          "loss_improvement_ci95": [
+            -0.0001877845346589687,
+            0.0008754295738266967
+          ],
+          "candidate_sign_accuracy": 0.6938775510204082,
+          "baseline_sign_accuracy": 0.6938775510204082
+        },
+        "network_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.07182618660670091,
+          "rmse_candidate": 0.0720907378754007,
+          "incremental_r2": -0.007379995536064277,
+          "mean_loss_improvement": -3.807340495910888e-05,
+          "loss_improvement_ci95": [
+            -0.00042312745008233157,
+            0.000318862565533497
+          ],
+          "candidate_sign_accuracy": 0.6836734693877551,
+          "baseline_sign_accuracy": 0.6938775510204082
+        },
+        "energy_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.07182618660670091,
+          "rmse_candidate": 0.07293516903537632,
+          "incremental_r2": -0.03111800078974314,
+          "mean_loss_improvement": -0.00016053779975829424,
+          "loss_improvement_ci95": [
+            -0.0006501897952877672,
+            0.00025504433301023436
+          ],
+          "candidate_sign_accuracy": 0.6816326530612244,
+          "baseline_sign_accuracy": 0.6938775510204082
+        },
+        "energy_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.0720907378754007,
+          "rmse_candidate": 0.07293516903537632,
+          "incremental_r2": -0.0235641022840114,
+          "mean_loss_improvement": -0.00012246439479918537,
+          "loss_improvement_ci95": [
+            -0.00030843264062385076,
+            8.113496970839376e-06
+          ],
+          "candidate_sign_accuracy": 0.6816326530612244,
+          "baseline_sign_accuracy": 0.6836734693877551
+        },
+        "spread_vs_energy": {
+          "n": 490,
+          "rmse_baseline": 0.07293516903537632,
+          "rmse_candidate": 0.07454716040477448,
+          "incremental_r2": -0.044691889176884825,
+          "mean_loss_improvement": -0.00023774024219625736,
+          "loss_improvement_ci95": [
+            -0.0007413465018727357,
+            0.00012172512058320965
+          ],
+          "candidate_sign_accuracy": 0.6591836734693878,
+          "baseline_sign_accuracy": 0.6816326530612244
+        },
+        "spread_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.0720907378754007,
+          "rmse_candidate": 0.07454716040477448,
+          "incremental_r2": -0.06930911570872622,
+          "mean_loss_improvement": -0.0003602046369954427,
+          "loss_improvement_ci95": [
+            -0.0010301986410413697,
+            6.799251258846344e-05
+          ],
+          "candidate_sign_accuracy": 0.6591836734693878,
+          "baseline_sign_accuracy": 0.6836734693877551
+        }
+      },
+      "terminal_2023_onward": {
+        "start": "2023-01-02",
+        "end": "2026-05-11",
+        "market_vs_mean": {
+          "n": 176,
+          "rmse_baseline": 0.060272108246635425,
+          "rmse_candidate": 0.05574128665079898,
+          "incremental_r2": 0.1446946027889987,
+          "mean_loss_improvement": 0.0005256359950075975,
+          "loss_improvement_ci95": [
+            0.0002865494959702887,
+            0.0007681818499409193
+          ],
+          "candidate_sign_accuracy": 0.6022727272727273,
+          "baseline_sign_accuracy": 0.5909090909090909
+        },
+        "network_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.05574128665079898,
+          "rmse_candidate": 0.05681011992760729,
+          "incremental_r2": -0.038717465066584245,
+          "mean_loss_improvement": -0.00012029868870258244,
+          "loss_improvement_ci95": [
+            -0.0002697574529562396,
+            2.5719592573099177e-05
+          ],
+          "candidate_sign_accuracy": 0.5170454545454546,
+          "baseline_sign_accuracy": 0.6022727272727273
+        },
+        "energy_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.05574128665079898,
+          "rmse_candidate": 0.05682222371879232,
+          "incremental_r2": -0.03916012417852133,
+          "mean_loss_improvement": -0.00012167407086194455,
+          "loss_improvement_ci95": [
+            -0.0002753159708739687,
+            2.543769932203036e-05
+          ],
+          "candidate_sign_accuracy": 0.4943181818181818,
+          "baseline_sign_accuracy": 0.6022727272727273
+        },
+        "energy_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.05681011992760729,
+          "rmse_candidate": 0.05682222371879232,
+          "incremental_r2": -0.00042615930397293944,
+          "mean_loss_improvement": -1.3753821593621004e-06,
+          "loss_improvement_ci95": [
+            -9.103488013137158e-06,
+            5.734900998299038e-06
+          ],
+          "candidate_sign_accuracy": 0.4943181818181818,
+          "baseline_sign_accuracy": 0.5170454545454546
+        },
+        "spread_vs_energy": {
+          "n": 176,
+          "rmse_baseline": 0.05682222371879232,
+          "rmse_candidate": 0.05668366195463989,
+          "incremental_r2": 0.004871080810409101,
+          "mean_loss_improvement": 1.5727575760594665e-05,
+          "loss_improvement_ci95": [
+            -1.0457680939077512e-05,
+            4.278926354848893e-05
+          ],
+          "candidate_sign_accuracy": 0.5,
+          "baseline_sign_accuracy": 0.4943181818181818
+        },
+        "spread_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.05681011992760729,
+          "rmse_candidate": 0.05668366195463989,
+          "incremental_r2": 0.00444699736284393,
+          "mean_loss_improvement": 1.4352193601232565e-05,
+          "loss_improvement_ci95": [
+            -1.2022989151664154e-05,
+            4.219877925080351e-05
+          ],
+          "candidate_sign_accuracy": 0.5,
+          "baseline_sign_accuracy": 0.5170454545454546
+        }
+      }
+    },
+    "target_vol": {
+      "before_2023": {
+        "start": "2013-08-12",
+        "end": "2022-12-26",
+        "market_vs_mean": {
+          "n": 490,
+          "rmse_baseline": 0.6715420766159527,
+          "rmse_candidate": 0.5896536549443787,
+          "incremental_r2": 0.2290121553518608,
+          "mean_loss_improvement": 0.10327732787640159,
+          "loss_improvement_ci95": [
+            0.05101767836556037,
+            0.15927857272306392
+          ]
+        },
+        "network_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.5896536549443787,
+          "rmse_candidate": 0.610582112688371,
+          "incremental_r2": -0.07224533358276575,
+          "mean_loss_improvement": -0.025119083545730097,
+          "loss_improvement_ci95": [
+            -0.04809059399275961,
+            -0.0055114078076143784
+          ]
+        },
+        "energy_vs_market": {
+          "n": 490,
+          "rmse_baseline": 0.5896536549443787,
+          "rmse_candidate": 0.6163443659978204,
+          "incremental_r2": -0.09257905623317586,
+          "mean_loss_improvement": -0.032188944707990726,
+          "loss_improvement_ci95": [
+            -0.06258215896710216,
+            -0.003010007129318142
+          ]
+        },
+        "energy_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.610582112688371,
+          "rmse_candidate": 0.6163443659978204,
+          "incremental_r2": -0.01896368490825484,
+          "mean_loss_improvement": -0.007069861162260628,
+          "loss_improvement_ci95": [
+            -0.028107620600494813,
+            0.013607639833759169
+          ]
+        },
+        "spread_vs_energy": {
+          "n": 490,
+          "rmse_baseline": 0.6163443659978204,
+          "rmse_candidate": 0.6132540957119379,
+          "incremental_r2": 0.010002600331247558,
+          "mean_loss_improvement": 0.003799791589788525,
+          "loss_improvement_ci95": [
+            -0.011676824890361355,
+            0.018501496180518263
+          ]
+        },
+        "spread_vs_network": {
+          "n": 490,
+          "rmse_baseline": 0.610582112688371,
+          "rmse_candidate": 0.6132540957119379,
+          "incremental_r2": -0.008771398416062226,
+          "mean_loss_improvement": -0.003270069572472102,
+          "loss_improvement_ci95": [
+            -0.030724311646278923,
+            0.02386502195752399
+          ]
+        }
+      },
+      "terminal_2023_onward": {
+        "start": "2023-01-02",
+        "end": "2026-05-11",
+        "market_vs_mean": {
+          "n": 176,
+          "rmse_baseline": 0.5955656443549793,
+          "rmse_candidate": 0.48046159035356495,
+          "incremental_r2": 0.3491842198985581,
+          "mean_loss_improvement": 0.12385509693088484,
+          "loss_improvement_ci95": [
+            0.06754925329544251,
+            0.18742527229050782
+          ]
+        },
+        "network_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.48046159035356495,
+          "rmse_candidate": 0.48260285168108624,
+          "incremental_r2": -0.008933212660070522,
+          "mean_loss_improvement": -0.0020621726456396404,
+          "loss_improvement_ci95": [
+            -0.009173687332321944,
+            0.00552763061114903
+          ]
+        },
+        "energy_vs_market": {
+          "n": 176,
+          "rmse_baseline": 0.48046159035356495,
+          "rmse_candidate": 0.4857628538053226,
+          "incremental_r2": -0.02218911897713638,
+          "mean_loss_improvement": -0.005122210332014355,
+          "loss_improvement_ci95": [
+            -0.015295287382021608,
+            0.004364879744062226
+          ]
+        },
+        "energy_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.48260285168108624,
+          "rmse_candidate": 0.4857628538053226,
+          "incremental_r2": -0.013138536972250758,
+          "mean_loss_improvement": -0.003060037686374715,
+          "loss_improvement_ci95": [
+            -0.010668396595537066,
+            0.0015926319827661462
+          ]
+        },
+        "spread_vs_energy": {
+          "n": 176,
+          "rmse_baseline": 0.4857628538053226,
+          "rmse_candidate": 0.48875670887409894,
+          "incremental_r2": -0.012364391033582889,
+          "mean_loss_improvement": -0.0029175703323495177,
+          "loss_improvement_ci95": [
+            -0.009985239906553138,
+            0.0032150947468450636
+          ]
+        },
+        "spread_vs_network": {
+          "n": 176,
+          "rmse_baseline": 0.48260285168108624,
+          "rmse_candidate": 0.48875670887409894,
+          "incremental_r2": -0.025665378014567475,
+          "mean_loss_improvement": -0.005977608018724232,
+          "loss_improvement_ci95": [
+            -0.013597621131076728,
+            0.0005773235575389014
+          ]
+        }
+      }
+    }
+  },
+  "simulation": {
+    "baseline": {
+      "27": {
+        "scenario": "baseline",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "baseline",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "195": {
+        "scenario": "baseline",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 28224.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      }
+    },
+    "price_crash": {
+      "27": {
+        "scenario": "price_crash",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "price_crash",
+        "day": 28,
+        "price_usd": 55000.00000000001,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 0.75,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 254.4696,
+        "energy_share_pct": 0.3018403992740472,
+        "blocks": 108.0,
+        "cumulative_blocks": 4140.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 19453500.000000004,
+        "power_cost_usd_day": 10403316.000000002,
+        "operating_beei": 1.8699326253283088
+      },
+      "195": {
+        "scenario": "price_crash",
+        "day": 195,
+        "price_usd": 55000.00000000001,
+        "difficulty_ratio": 0.75,
+        "hashrate_ratio": 0.75,
+        "installed_ratio": 0.916917229738121,
+        "electricity_gwh_day": 254.4696,
+        "energy_share_pct": 0.3018403992740472,
+        "blocks": 144.0,
+        "cumulative_blocks": 27552.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 25938000.000000004,
+        "power_cost_usd_day": 10403316.000000002,
+        "operating_beei": 2.493243500437745
+      }
+    },
+    "price_rally": {
+      "27": {
+        "scenario": "price_rally",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "price_rally",
+        "day": 28,
+        "price_usd": 160000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 75456000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 3.7545162567329617
+      },
+      "195": {
+        "scenario": "price_rally",
+        "day": 195,
+        "price_usd": 160000.0,
+        "difficulty_ratio": 1.3804778431358793,
+        "hashrate_ratio": 1.383961477006019,
+        "installed_ratio": 1.383961477006019,
+        "electricity_gwh_day": 508.3378755582304,
+        "energy_share_pct": 0.6029675345291428,
+        "blocks": 144.36338379481742,
+        "cumulative_blocks": 28862.80485145655,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 75646413.10848433,
+        "power_cost_usd_day": 25872236.91148706,
+        "operating_beei": 2.923845099566862
+      }
+    },
+    "power_cost_double": {
+      "27": {
+        "scenario": "power_cost_double",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "power_cost_double",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 0.75,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 254.4696,
+        "energy_share_pct": 0.3018403992740472,
+        "blocks": 108.0,
+        "cumulative_blocks": 4140.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 35370000.0,
+        "power_cost_usd_day": 20806632.000000004,
+        "operating_beei": 1.6999387502984622
+      },
+      "195": {
+        "scenario": "power_cost_double",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 0.8304159564164899,
+        "hashrate_ratio": 0.8304159564164899,
+        "installed_ratio": 0.9973331861546109,
+        "electricity_gwh_day": 278.5442073681431,
+        "energy_share_pct": 0.33039661620670324,
+        "blocks": 144.0,
+        "cumulative_blocks": 27753.454399793325,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 22010362.368407153,
+        "operating_beei": 2.142627150368578
+      }
+    },
+    "cheap_power": {
+      "27": {
+        "scenario": "cheap_power",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "cheap_power",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 11053567.800000003,
+        "operating_beei": 4.266495746287456
+      },
+      "195": {
+        "scenario": "cheap_power",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0923980392732902,
+        "hashrate_ratio": 1.092902297253004,
+        "installed_ratio": 1.092902297253004,
+        "electricity_gwh_day": 415.9945414328034,
+        "energy_share_pct": 0.49343402308920803,
+        "blocks": 144.06647132864418,
+        "cumulative_blocks": 28400.630430244637,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47181769.36013097,
+        "power_cost_usd_day": 12580651.834559375,
+        "operating_beei": 3.750343780321576
+      }
+    },
+    "hash_shock": {
+      "27": {
+        "scenario": "hash_shock",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "hash_shock",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 0.65,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 244.16964000000002,
+        "energy_share_pct": 0.28962304977962144,
+        "blocks": 93.60000000000001,
+        "cumulative_blocks": 4125.6,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 30654000.000000004,
+        "power_cost_usd_day": 13063307.4,
+        "operating_beei": 2.346572660458101
+      },
+      "195": {
+        "scenario": "hash_shock",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 0.8776478285291653,
+        "hashrate_ratio": 0.8827329312517728,
+        "installed_ratio": 1.3580506634642657,
+        "electricity_gwh_day": 323.94159768351386,
+        "energy_share_pct": 0.3842449596583033,
+        "blocks": 144.8343378383134,
+        "cumulative_blocks": 27738.119750615264,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47433245.642047636,
+        "power_cost_usd_day": 16454668.549480774,
+        "operating_beei": 2.8826618718822137
+      }
+    },
+    "asic_efficiency": {
+      "27": {
+        "scenario": "asic_efficiency",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "asic_efficiency",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 262.95192,
+        "energy_share_pct": 0.31190174591651537,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 14068177.200000001,
+        "operating_beei": 3.352246657797287
+      },
+      "195": {
+        "scenario": "asic_efficiency",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0167533242534355,
+        "hashrate_ratio": 1.0167533242534355,
+        "installed_ratio": 1.0167533242534355,
+        "electricity_gwh_day": 268.636202295256,
+        "energy_share_pct": 0.3186441860256148,
+        "blocks": 144.0,
+        "cumulative_blocks": 28257.388253276768,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 14522919.783620482,
+        "operating_beei": 3.247280898238445
+      }
+    },
+    "two_halvings": {
+      "27": {
+        "scenario": "two_halvings",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "two_halvings",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 0.75,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 254.4696,
+        "energy_share_pct": 0.3018403992740472,
+        "blocks": 108.0,
+        "cumulative_blocks": 4140.0,
+        "retargets": 0,
+        "subsidy_btc": 1.5625,
+        "revenue_usd_day": 18495000.0,
+        "power_cost_usd_day": 10403316.000000002,
+        "operating_beei": 1.7777985403884682
+      },
+      "195": {
+        "scenario": "two_halvings",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 0.40000000000000036,
+        "hashrate_ratio": 0.6708061794924556,
+        "installed_ratio": 0.8377234092305765,
+        "electricity_gwh_day": 223.9869481608001,
+        "energy_share_pct": 0.2656832480776926,
+        "blocks": 241.4902246172838,
+        "cumulative_blocks": 25752.447388625274,
+        "retargets": 0,
+        "subsidy_btc": 0.78125,
+        "revenue_usd_day": 22488777.16748455,
+        "power_cost_usd_day": 8726770.148844004,
+        "operating_beei": 2.5769874517049747
+      }
+    },
+    "world_supply": {
+      "27": {
+        "scenario": "world_supply",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "world_supply",
+        "day": 28,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.371311602281566,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "195": {
+        "scenario": "world_supply",
+        "day": 195,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.371311602281566,
+        "blocks": 144.0,
+        "cumulative_blocks": 28224.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      }
+    },
+    "saturation": {
+      "27": {
+        "scenario": "saturation",
+        "day": 27,
+        "price_usd": 100000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4032.0,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 47160000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 2.346572660458101
+      },
+      "28": {
+        "scenario": "saturation",
+        "day": 28,
+        "price_usd": 160000.0,
+        "difficulty_ratio": 1.0,
+        "hashrate_ratio": 1.0,
+        "installed_ratio": 1.0,
+        "electricity_gwh_day": 375.64560000000006,
+        "energy_share_pct": 0.4455739227378792,
+        "blocks": 144.0,
+        "cumulative_blocks": 4176.0,
+        "retargets": 0,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 75456000.0,
+        "power_cost_usd_day": 20097396.0,
+        "operating_beei": 3.7545162567329617
+      },
+      "195": {
+        "scenario": "saturation",
+        "day": 195,
+        "price_usd": 160000.0,
+        "difficulty_ratio": 1.0455297032470616,
+        "hashrate_ratio": 1.045992989343385,
+        "installed_ratio": 1.045992989343385,
+        "electricity_gwh_day": 392.92266407768955,
+        "energy_share_pct": 0.4660671994180528,
+        "blocks": 144.1186970275671,
+        "cumulative_blocks": 28313.571145028214,
+        "retargets": 1,
+        "subsidy_btc": 3.125,
+        "revenue_usd_day": 75518197.24244516,
+        "power_cost_usd_day": 21021735.320057794,
+        "operating_beei": 3.5923864558597978
+      }
+    }
+  }
+}

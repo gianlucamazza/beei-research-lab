@@ -11,7 +11,7 @@ python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python -m unittest discover -s tests
-python -m beei --inputs data/raw --output out --download
+python -m beei --inputs data/raw --output out/historical --download
 ```
 
 La riproduzione storica usa solo Coin Metrics, Ember ed EIA. Conservare gli snapshot originali `coin`, `ember` ed `eiaapi` sotto `data/raw`: il manifest archiviato contiene URL e SHA-256. Nessuna fonte grezza è inclusa nel repository. `--accept-revision` ammette revisioni delle fonti mobili come nuova vintage. Gli hash sono verificati sia sui download sia sui file locali; Coin Metrics deve sempre corrispondere al commit fissato. Senza `--download` si leggono esclusivamente file locali e non serve rete. Il download conserva i file già presenti: per acquisire una vintage diversa usare una nuova cartella di input. Le serie recenti di Mempool e Blockchain.com non sono ridistribuite: i valori medi del periodo originale, con cui ricontrollare il calcolo energetico, restano nella sezione `recent` del JSON archiviato. Il cutoff del pilota è fisso (12 dicembre 2026 UTC).
@@ -19,13 +19,13 @@ La riproduzione storica usa solo Coin Metrics, Ember ed EIA. Conservare gli snap
 La calibrazione recente è una vintage separata, non necessaria per riprodurre le statistiche del pilota. La modalità predefinita è `historical`; `--mode full` (oppure l’alias `--recent-calibration`) aggiunge `recent_calibration.json` e `recent_calibration.md` agli output storici:
 
 ```bash
-python -m beei --inputs data/raw --output out-full --download --mode full
+python -m beei --inputs data/raw --output out/full --download --mode full
 ```
 
 Per confrontare esattamente le statistiche e gli hash storici con le ricevute archiviate:
 
 ```bash
-python -m beei --inputs data/raw --output out-verified --compare-archive results/pilot-1/statistics.json
+python -m beei --inputs data/raw --output out/verified --compare-archive results/pilot-1/statistics.json
 ```
 
 La destinazione deve essere nuova o vuota e non può trovarsi in `results/pilot-1/`, neppure tramite link simbolici. Gli output vengono pubblicati insieme soltanto a run concluso; dati invalidi, confronto fallito o errori dei grafici non pubblicano risultati parziali.

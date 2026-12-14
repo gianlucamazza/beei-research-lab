@@ -14,9 +14,21 @@ python -m unittest discover -s tests
 python -m beei --inputs data/raw --output out --download
 ```
 
-Per ripetere una vintage esatta, conservare le risposte originali ai percorsi `coin`, `ember`, `eiaapi`, `mempool`, `blockchain` sotto `data/raw`. Il manifest in `results/pilot-1/statistics.json` contiene URL e SHA-256. Coin Metrics è bloccato a un commit. Gli altri endpoint sono mobili: Nessuna fonte grezza è inclusa nel repository. La consegna privata del pilota contiene gli snapshot EIA ed Ember; per le due serie recenti non si ridistribuisce la risposta integrale. I tre valori medi del periodo originale, con cui ricontrollare esattamente il calcolo energetico, sono nel JSON. Se gli endpoint mobili non restituiscono più gli stessi byte, `--accept-revision` produce una **nuova vintage** e non riproduce le cifre pubblicate. Senza `--download` il programma legge file già presenti e registra sempre le corrispondenze con la vintage. Il cutoff del pilota è fisso (12 dicembre 2026 UTC); estenderlo è un nuovo run di ricerca.
+La riproduzione storica usa solo Coin Metrics, Ember ed EIA. Conservare gli snapshot originali `coin`, `ember` ed `eiaapi` sotto `data/raw`: il manifest archiviato contiene URL e SHA-256. Nessuna fonte grezza è inclusa nel repository. `--accept-revision` ammette revisioni delle fonti mobili come nuova vintage; senza `--download` si leggono i file presenti. Le serie recenti di Mempool e Blockchain.com non sono ridistribuite: i valori medi del periodo originale, con cui ricontrollare il calcolo energetico, restano nella sezione `recent` del JSON archiviato. Il cutoff del pilota è fisso (12 dicembre 2026 UTC).
 
-Output: `daily_research.csv`, `weekly_predictions.csv`, `simulation.csv`, `statistics.json`, `results.md` e tre grafici PNG. Le tabelle giornaliere e le previsioni con osservazioni individuali non sono ridistribuite nell'archivio: Coin Metrics Community è CC BY-NC 4.0, da consultare prima di riutilizzare dati o output in altri contesti.
+La calibrazione recente è una vintage separata, non necessaria per riprodurre le statistiche del pilota. Scrive `recent_calibration.json` e `recent_calibration.md`:
+
+```bash
+python -m beei --inputs data/raw --output out --download --recent-calibration
+```
+
+Per confrontare esattamente le statistiche e gli hash storici con le ricevute archiviate:
+
+```bash
+python -m beei --inputs data/raw --output out --compare-archive results/pilot-1/statistics.json
+```
+
+Output storico: `daily_research.csv`, `weekly_predictions.csv`, `simulation.csv`, `statistics.json`, `results.md` e tre grafici PNG. Le tabelle giornaliere e le previsioni con osservazioni individuali non sono ridistribuite nell'archivio: Coin Metrics Community è CC BY-NC 4.0, da consultare prima di riutilizzare dati o output in altri contesti.
 
 ## Struttura
 - `ingest`: acquisizione, settimane, date e metadati.

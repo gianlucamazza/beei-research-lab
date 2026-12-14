@@ -1,10 +1,11 @@
 """Source-separated observations, provenance and conservative availability assumptions."""
-import csv, hashlib, json
+import csv, io, json
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
 from math import isfinite, log, log1p, sqrt
 from .economics import power_gw, break_even, implied_difficulty
+from .provenance import read_snapshot, source_data
 
 END = date(2026, 12, 12)  # exclude current, incomplete UTC day
 ENERGY_KNOWN = date(2025, 5, 1)  # conservative availability of April 2025 survey
@@ -26,32 +27,75 @@ def tariff_month(day):
 def as_float(value):
     if value in ('', None): return None
     n=float(value)
-    return n if isfinite(n) else None
+    if not isfinite(n): raise ValueError('non-finite number')
+    return n
 
-def read_inputs(root):
-    root=Path(root)
+
+def number(value, field, *, positive=False):
+    try:
+        n=as_float(value)
+        if n is not None and (n < 0 or (positive and n == 0)):
+            raise ValueError('must be positive' if positive else 'must be nonnegative')
+        return n
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f'{field}: {exc}') from exc
+
+
+def csv_rows(raw, fields):
+    reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+    missing=set(fields)-set(reader.fieldnames or [])
+    if missing: raise ValueError(f'missing columns: {", ".join(sorted(missing))}')
+    for row in reader:
+        if None in row or any(row[k] is None for k in fields):
+            raise ValueError('malformed CSV row')
+        yield row
+
+
+def read_inputs(root, *, accept_revision=False):
     manifest={}
+    snapshots={}
     for key,(url, terms, expected) in SOURCE.items():
-        path=root/key
-        digest=hashlib.sha256(path.read_bytes()).hexdigest()
-        manifest[key]={"url":url,"source":terms,"sha256":digest,"reference_vintage":digest==expected}
+        raw,meta=read_snapshot(root,key,expected,accept_revision=accept_revision)
+        snapshots[key]=raw
+        manifest[key]={"url":url,"source":terms,**meta}
     daily={}
     fields=("PriceUSD","HashRate","IssTotNtv","FeeTotNtv","SplyCur","BlkCnt")
-    with (root/'coin').open(newline='') as f:
-        for r in csv.DictReader(f):
+    with source_data('coin'):
+        for r in csv_rows(snapshots['coin'], ('time', *fields)):
             d=date.fromisoformat(r['time'])
             if not date(2010,1,1)<=d<=END: continue
             if d in daily: raise ValueError(f"duplicate date {d}")
-            a={k:as_float(r[k]) for k in fields}
+            a={k:number(r[k], f'{d} {k}') for k in fields}
             a['difficulty_implied']=implied_difficulty(a['HashRate'],a['BlkCnt']) if a['HashRate'] and a['BlkCnt'] else None
             daily[d]=a
-    with (root/'ember').open(newline='') as f:
-        world={int(r['Year']):float(r['Generation (TWh)']) for r in csv.DictReader(f)
-               if r['Area']=='World' and r['Electricity source']=='Demand'}
-    response=json.loads((root/'eiaapi').read_text())['response']
-    rates={r['period']:as_float(r['price'])*10 for r in response['data']
-           if r['stateid']=='US' and r['sectorid']=='IND' and as_float(r['price']) is not None}
-    if not daily or not world or not rates: raise ValueError('empty source')
+        if not daily: raise ValueError('empty series within the pilot cutoff')
+    world={}
+    with source_data('ember'):
+        for r in csv_rows(snapshots['ember'], ('Area','Year','Electricity source','Generation (TWh)')):
+            if r['Area']!='World' or r['Electricity source']!='Demand': continue
+            year=int(r['Year'])
+            if year in world: raise ValueError(f'duplicate World Demand year {year}')
+            value=number(r['Generation (TWh)'], 'Generation (TWh)', positive=True)
+            if value is None: raise ValueError(f'missing demand for {year}')
+            world[year]=value
+        if not world: raise ValueError('empty World Demand series')
+    rates={}
+    with source_data('eiaapi'):
+        response=json.loads(snapshots['eiaapi'])['response']
+        data=response['data']
+        if int(response.get('total',len(data)))>len(data):
+            raise ValueError('incomplete paginated response')
+        for r in data:
+            if r['stateid']!='US' or r['sectorid']!='IND': continue
+            month=r['period']
+            if date.fromisoformat(month+'-01').strftime('%Y-%m')!=month:
+                raise ValueError(f'invalid month {month}')
+            if month in rates: raise ValueError(f'duplicate month {month}')
+            if r['price-units']!='cents per kilowatthour': raise ValueError('price unit changed')
+            price=number(r['price'],f'{month} price',positive=True)
+            if price is None: raise ValueError(f'missing price for {month}')
+            rates[month]=price*10
+        if not rates: raise ValueError('empty US industrial tariff series')
     return daily, world, rates, manifest
 
 def energy_rows(daily,world,rates):

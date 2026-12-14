@@ -1,5 +1,6 @@
-import argparse, csv, json, urllib.request, hashlib
+import argparse, csv, json, urllib.request
 from pathlib import Path
+from .provenance import validate_mode, verify_snapshot
 from .ingest import SOURCE, read_inputs, energy_rows, weeks_asof
 from .current import RECENT_SOURCES, recent
 from .inference import causal_diagnostics, forecast_scores
@@ -7,9 +8,12 @@ from .longrun import diagnostics
 from .simulation import run_scenarios
 from .visualization import historical, scenarios
 
-def download(root, accept_revision=False):
+def download(root, accept_revision=False, *, mode='full'):
+    validate_mode(mode)
+    root=Path(root)
     root.mkdir(exist_ok=True,parents=True)
-    links={**{k:(u,h) for k,(u,_,h) in SOURCE.items()},**RECENT_SOURCES}
+    links={k:(u,h) for k,(u,_,h) in SOURCE.items()}
+    if mode=='full': links.update(RECENT_SOURCES)
     for k,(url,expected) in links.items():
         dest=root/k
         if not dest.exists():
@@ -19,9 +23,7 @@ def download(root, accept_revision=False):
             if len(data)>40_000_000: raise ValueError(f'{k}: unexpected download size')
         else:
             data=dest.read_bytes()
-        digest=hashlib.sha256(data).hexdigest()
-        if digest!=expected and (not accept_revision or k=='coin'):
-            raise ValueError(f"{k}: changed snapshot ({digest}), use original or explicitly accept a new vintage")
+        verify_snapshot(k,data,expected,accept_revision=accept_revision)
         if not dest.exists():
             tmp=dest.with_suffix('.partial')
             tmp.write_bytes(data); tmp.replace(dest)

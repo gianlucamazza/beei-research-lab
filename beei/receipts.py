@@ -27,6 +27,6 @@ def compare_with_archive(result,archive):
     for k in ('coin','ember','eiaapi'):
         path=f'sources.{k}.sha256'
         try: a=result['sources'][k]['sha256']; b=archive['sources'][k]['sha256']
-        except KeyError: diffs.append(path); continue
+        except (KeyError, TypeError): diffs.append(path); continue
         compare(a,b,path)
     return diffs

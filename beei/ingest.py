@@ -51,6 +51,26 @@ def csv_rows(raw, fields):
         yield row
 
 
+def parse_world(raw):
+    world={}
+    with source_data('ember'):
+        for r in csv_rows(raw, ('Area','Year','Electricity source','Generation (TWh)')):
+            if r['Area']!='World' or r['Electricity source']!='Demand': continue
+            year=int(r['Year'])
+            if year in world: raise ValueError(f'duplicate World Demand year {year}')
+            value=number(r['Generation (TWh)'], 'Generation (TWh)', positive=True)
+            if value is None: raise ValueError(f'missing demand for {year}')
+            world[year]=value
+        if not world: raise ValueError('empty World Demand series')
+    return world
+
+
+def read_world(root, *, accept_revision=False):
+    url,terms,expected=SOURCE['ember']
+    raw,meta=read_snapshot(root,'ember',expected,accept_revision=accept_revision)
+    return parse_world(raw), {'url':url,'source':terms,**meta}
+
+
 def read_inputs(root, *, accept_revision=False):
     manifest={}
     snapshots={}
@@ -69,16 +89,7 @@ def read_inputs(root, *, accept_revision=False):
             a['difficulty_implied']=implied_difficulty(a['HashRate'],a['BlkCnt']) if a['HashRate'] and a['BlkCnt'] else None
             daily[d]=a
         if not daily: raise ValueError('empty series within the pilot cutoff')
-    world={}
-    with source_data('ember'):
-        for r in csv_rows(snapshots['ember'], ('Area','Year','Electricity source','Generation (TWh)')):
-            if r['Area']!='World' or r['Electricity source']!='Demand': continue
-            year=int(r['Year'])
-            if year in world: raise ValueError(f'duplicate World Demand year {year}')
-            value=number(r['Generation (TWh)'], 'Generation (TWh)', positive=True)
-            if value is None: raise ValueError(f'missing demand for {year}')
-            world[year]=value
-        if not world: raise ValueError('empty World Demand series')
+    world=parse_world(snapshots['ember'])
     rates={}
     with source_data('eiaapi'):
         response=json.loads(snapshots['eiaapi'])['response']
@@ -114,6 +125,8 @@ def energy_rows(daily,world,rates):
 
 def weeks_asof(daily,rates):
     """One origin per Monday; UTC close price, two-day protocol lag, 7-day targets."""
+    if not daily:
+        raise ValueError('weekly: insufficient coverage; provide daily market and protocol observations')
     origin=min(daily)
     origin+=timedelta(days=(-origin.weekday())%7)
     def val(d,k):
@@ -152,3 +165,10 @@ def weeks_asof(daily,rates):
                 'tariff':log(tariff),
             }
         origin+=timedelta(days=7)
+
+
+def validate_weeks(rows, *, context, minimum=1):
+    if len(rows)<minimum:
+        raise ValueError(f'{context}: insufficient weekly coverage ({len(rows)} observations); provide a longer contiguous history')
+    if any((b['date']-a['date']).days!=7 for a,b in zip(rows,rows[1:])):
+        raise ValueError(f'{context}: non-contiguous weekly series; restore missing observations')

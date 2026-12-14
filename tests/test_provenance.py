@@ -50,30 +50,30 @@ class ProvenanceTests(unittest.TestCase):
                 path.write_bytes(original + b'\n')
                 try:
                     with self.assertRaisesRegex(ValueError, key):
-                        download(self.root)
+                        download(self.root, mode='full')
                     reader = (lambda **kw: read_inputs(self.root, **kw)) if key in ('coin', 'ember', 'eiaapi') else (lambda **kw: recent(self.root, {2025: 30000}, **kw))
                     with self.assertRaisesRegex(ValueError, key):
                         reader()
                     if key == 'coin':
-                        for operation in (reader, lambda **kw: download(self.root, **kw)):
+                        for operation in (reader, lambda **kw: download(self.root, mode='full', **kw)):
                             with self.assertRaisesRegex(ValueError, 'coin'):
                                 operation(accept_revision=True)
                     else:
                         result = reader(accept_revision=True)
                         self.assertTrue(result[-1][key]['revision_accepted'])
-                        download(self.root, accept_revision=True)
+                        download(self.root, accept_revision=True, mode='full')
                     path.unlink()
                     response = MagicMock()
                     response.__enter__.return_value.read.return_value = original + b'\n'
                     with patch('urllib.request.urlopen', return_value=response):
                         with self.assertRaisesRegex(ValueError, key):
-                            download(self.root)
+                            download(self.root, mode='full')
                         self.assertFalse(path.exists())
                         if key == 'coin':
                             with self.assertRaisesRegex(ValueError, 'coin'):
-                                download(self.root, accept_revision=True)
+                                download(self.root, accept_revision=True, mode='full')
                         else:
-                            download(self.root, accept_revision=True)
+                            download(self.root, accept_revision=True, mode='full')
                             self.assertEqual(path.read_bytes(), original + b'\n')
                 finally:
                     path.write_bytes(original)

@@ -1,4 +1,9 @@
 - id: eia_epm_industrial_state
+  family: eia_861m_retail
+  point_in_time: true
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'EIA Electric Power Monthly, Table 5.6.A: average price of electricity to ultimate customers by end-use sector, by state (industrial column)'
   url: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a'
   class: observed_cost
@@ -16,6 +21,11 @@
   opened_on: '2026-12-14'
   notes: Tariffa industriale media, non necessariamente contratto di un miner.
 - id: eia_861m_sales_revenue
+  family: eia_861m_retail
+  point_in_time: true
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'EIA Form EIA-861M (formerly EIA-826) detailed data: sales and revenue'
   url: 'https://www.eia.gov/electricity/data/eia861m/'
   class: observed_cost
@@ -33,8 +43,13 @@
   revision_policy: Dati mensili preliminari da campione statistico di utility, seguiti dai dati annuali finali; finali 2024 rilasciati il 2025-10-27.
   licence: 'Pubblico dominio: https://www.eia.gov/about/copyrights_reuse.php'
   opened_on: '2026-12-14'
-  notes: USc/kWh derivabile da ricavi/vendite; unità grezze non verificate nella pagina letta.
+  notes: 'USc/kWh derivabile da ricavi/vendite; unità grezze non verificate nella pagina letta: unità registrata non verificata.'
 - id: eia_api_v2_retail_sales
+  family: eia_861m_retail
+  point_in_time: false
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'EIA Open Data API v2, electricity retail-sales route (monthly price, customers, revenue and sales by sector and state)'
   url: 'https://www.eia.gov/opendata/'
   class: observed_cost
@@ -49,8 +64,13 @@
   opened_on: '2026-12-14'
   notes: 'Documentazione v2 e patch fino a marzo 2026 v2.1.12: https://www.eia.gov/opendata/documentation.php'
 - id: riot_10k_power
+  family: riot_10k_power
+  point_in_time: true
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: false
+  ingestion_allowed: false
   name: 'Riot Platforms, Form 10-K (annual report), disclosures in per-MWh power amounts and cost to mine one bitcoin'
-  url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1167419&type=10-K&count=10'
+  url: 'https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm'
   class: miner_reported_quota
   endogenous: false
   component: avoidable_cost
@@ -66,10 +86,15 @@
   revision_policy: I depositi non sono rivisti in posto; correzioni tramite 10-K/A con propria data. Il 10-K/A MARA del 2024-05-24 è un esempio del meccanismo negli elenchi EDGAR.
   licence: "documento pubblico SEC; condizioni di riuso non verificate: non si ridistribuiscono valori nel repository"
   opened_on: '2026-12-14'
-  notes: 'https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm. Le convenzioni indicano USD in migliaia salvo importi per MWh, costo e valore di produzione per bitcoin. I valori per MWh non sono stati letti; il costo elettrico per MWh è un aggregato aziendale e la distinzione tra tariffa e costo evitabile non è verificata.'
+  notes: 'Elenco depositi: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1167419&type=10-K&count=10. La distinzione tra tariffa e costo evitabile non è verificata; leggere la definizione nel 10-K prima di abilitare ingestione.'
 - id: cleanspark_10k_efficiency
+  family: cleanspark_10k_efficiency
+  point_in_time: true
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'CleanSpark, Form 10-K, fleet energy efficiency (J/TH)'
-  url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=827876&type=10-K&count=10'
+  url: 'https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm'
   class: miner_reported_quota
   endogenous: false
   component: asic_efficiency
@@ -85,11 +110,16 @@
   revision_policy: I depositi non sono rivisti in posto; correzioni tramite 10-K/A con propria data.
   licence: "documento pubblico SEC; condizioni di riuso non verificate: non si ridistribuiscono valori nel repository"
   opened_on: '2026-12-14'
-  notes: 'https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm. Nel FY2026 i miner in servizio al 2026-09-30 hanno intervallo 13,5–23,5 J/TH e media operativa 14,8 J/TH; non sono osservazioni archiviate qui.'
+  notes: 'Elenco depositi: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=827876&type=10-K&count=10. Il 10-K FY2026 riporta intervallo e media dell’efficienza operativa dei miner in servizio; valori non riprodotti qui.'
 - id: bitmain_s21xp_spec
+  family: bitmain_s21xp_spec
+  point_in_time: false
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'Bitmain Antminer S21 XP specifications (support page)'
   url: 'https://support.bitmain.com/hc/en-us/articles/35383015643673-S21-XP-Specifications'
-  class: observed_cost
+  class: vendor_spec
   endogenous: false
   component: asic_efficiency
   region: Globale/prodotto
@@ -101,15 +131,20 @@
   revision_policy: Pagina aggiornata il 2024-07-25; modifiche successive possibili, senza cronologia delle modifiche.
   licence: non dichiarata nella pagina letta
   opened_on: '2026-12-14'
-  notes: 'Valori tipici dichiarati: 270 TH/s, 3645 W a 25 C, efficienza 13,5 indicata J/Ksol; 3645 W / 270 TH/s = 13,5 J/TH, lettura adottata. Hashrate effettivo ±3%, potenza ed efficienza ±5%. Parametro di targa, non misura; classificazione da valutare dal Lab.'
+  notes: 'La pagina riporta hashrate tipico, potenza a parete ed efficienza tipica a 25 C con tolleranze dichiarate; l’etichetta dell’unità di efficienza stampata sulla pagina non è risolta; la lettura in J/TH è coerente aritmeticamente con potenza/hashrate, verifica fatta dal revisore.'
 - id: braiins_hashprice
+  family: braiins_hashprice
+  point_in_time: false
+  capture: "Conservare snapshot datato e hash SHA-256; verificare la disponibilità alla data."
+  component_verified: true
+  ingestion_allowed: true
   name: 'Braiins Insights: Hashprice chart'
   url: 'https://learn.braiins.com/en/charts?type=hashprice'
   class: endogenous_proxy
   endogenous: true
   component: market_reference
   region: Globale/rete
-  unit: USD/TH/day
+  unit: USD/TH/s/day
   coverage: Grafico live con medie mobili semplici a 3, 7 e 30 giorni.
   first_available_rule: Aggiornamento continuo; vintage archiviate non dichiarate nella pagina letta.
   revision_policy: Medie e input ricalcolati continuamente; politica di revisione non dichiarata nella pagina letta.

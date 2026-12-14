@@ -1,21 +1,27 @@
 # Preregistrazione proposta · 2026-12-14
 
-**Stato: PROPOSTA per la revisione di Lab: non vincolante finché non approvata.** Scritta prima di qualsiasi valutazione del nuovo indice di costo; non riporta risultati del nuovo indice.
+**Stato: proposta che incorpora le decisioni della review di Lab del 2026-12-14 su holdout, target, baseline, metrica e soglie; composizione e pesi dell'indice restano aperti per Lab. Non costituisce approvazione.** Non riporta risultati del nuovo indice.
 
-## Holdout e confronto
+## Holdout e modello
 
-Proposta: holdout futuro formato dalle osservazioni con `first_available` dal 2027-01-01 al 2027-12-31 inclusi, dati non ancora esistenti alla data di questa proposta. La valutazione non inizierà prima del 2028-01-15. L'holdout viene congelato e non esaminato; nessun dato dell'holdout viene usato per tuning, selezione o modifica della specifica. Le osservazioni e revisioni disponibili dopo il cutoff di ciascuna origine non sono utilizzabili. Disponibilità dei target e snapshot necessari devono essere accertati prima della valutazione.
+L'holdout è definito per origine della previsione: 51 lunedì dal 2027-01-04 al 2027-12-20 inclusi; l'ultimo target si risolve il 2027-12-27. La valutazione avverrà il 2028-01-15 o dopo. I dati successivi al cutoff pilot-1 (`END` 2026-12-12, `beei/ingest.py:10`) e fino al 2027-01-03 sono solo per addestramento. Ogni input deve avere `first_available <=` data dell'origine tramite `as_of()`; revisioni successive non sono disponibili a quell'origine.
 
-La baseline proposta usa soltanto le variabili mercato e rete della specifica `pilot-1`: momentum del prezzo a 7 e 28 giorni e volatilità dei rendimenti; crescita e livello dell'hashrate, difficoltà implicita, emissione e commissioni. Le finestre previste sono 7 e 28 giorni, come nella roadmap P1; il pilota usa origini settimanali, ritardo rete di due giorni e target a 7 giorni. La definizione esatta dei target a 28 giorni e l'adattamento delle origini devono essere fissati prima di aprire l'holdout: **DA DECIDERE (Lab)**. Nessuna tariffa o spread BEEI entra nella baseline mercato/rete.
+Il target primario è `target_hash`, crescita logaritmica dell'hashrate a 7 giorni (`beei/ingest.py:159`); questo è l'unico orizzonte. Prezzo (`target`) e volatilità (`target_vol`) sono solo descrittivi e non sostengono una dichiarazione di successo. Le origini settimanali sono appaiate e il confronto usa la loro intersezione ammissibile; si mantiene la dipendenza temporale nel bootstrap a blocchi.
 
-Il nuovo indice conta come miglioramento solo se supera la baseline fuori campione sull'holdout congelato, secondo metrica e criterio approvati prima della valutazione. Le proxy endogene non possono essere l'unico input di costo. Nessuna figura di `pilot-1` cambia; ogni output usa una nuova vintage dichiarata, proposta `cost-index-1-prereg`, con fonti, hash, cutoff e ambiente.
+La baseline è il modello network pilot-1 con tre feature mercato e cinque rete (`beei/inference.py:49`), ridge 1.0, minimo 156 settimane di addestramento, refit ogni 13 settimane (`beei/inference.py:6`) e standardizzazione sul solo training. Il candidato aggiunge le feature dell'indice di costo e mantiene lo stesso calendario di refit. Momentum usa la chiusura del giorno di origine senza ritardo; gli input di rete hanno ritardo di due giorni (`CHAIN_LAG=2`, `beei/ingest.py:13,140`). La volatilità è la radice della media dei quadrati (RMS) dei 28 rendimenti logaritmici giornalieri: lista di 29 date (`beei/ingest.py:136`), feature mercato (`beei/ingest.py:162`). Il lookback di 28 giorni non è un orizzonte del target.
 
-## Arresto e decisioni aperte
+Il refit a finestra crescente può usare anche le etichette dell'holdout già realizzate, come pilot-1: la maschera è `(target <= d) & (origin < d)` (`beei/inference.py:11`). «Congelato» vieta tuning, selezione di feature e cambiamenti dei criteri in base agli esiti holdout, non esclude le etichette realizzate dai refit successivi.
 
-Arrestare la valutazione senza dichiarare successo se l'holdout è stato consultato o usato per tuning, se mancano snapshot e date di disponibilità verificabili, se le unità o le licenze impediscono il confronto, oppure se l'indice usa solo proxy endogene. Documentare la causa e richiedere una nuova preregistrazione prima di un nuovo test. Se l'indice non supera il criterio approvato, riportare l'esito negativo senza modificare il criterio a posteriori.
+## Metrica e criterio
 
-- Metrica primaria, soglia di miglioramento e intervallo di confidenza: **DA DECIDERE (Lab)**.
-- Target, orizzonti effettivi, campionamento e gestione delle sovrapposizioni: **DA DECIDERE (Lab)**.
-- Modello, addestramento, refit, gestione dati mancanti, copertura minima e confronto appaiato: **DA DECIDERE (Lab)**.
-- Costruzione e pesi dell'indice, fonti ammissibili, costi e classificazione delle specifiche di targa: **DA DECIDERE (Lab)**.
-- Regole per revisioni tardive, disponibilità completa dei target e eventuale ripianificazione senza consultare l'holdout: **DA DECIDERE (Lab)**.
+Si usano `incremental_r2` e l'intervallo bootstrap appaiato al 95% della media `mean_loss_improvement` da `weekly_loss`, invariato: blocco 8, 3000 estrazioni, seed 713 (`beei/inference.py:24-39`). Il successo richiede tutte e tre le condizioni: almeno 40 delle 51 origini ammissibili; limite inferiore dell'intervallo al 95% sopra zero; `incremental_r2` puntuale almeno +1,0 punto percentuale. Altrimenti l'esito è negativo o inconclusivo e viene riportato come tale senza cambiare il criterio a posteriori.
+
+Con circa 51 settimane l'intervallo è approssimativamente 1,9 volte più largo del blocco terminale pilot-1, quindi un esito inconclusivo è probabile: stima della review di Lab (approssimazione con la radice di n, non un calcolo di potenza).
+
+## Fonti, vintage e arresto
+
+Sono ammissibili solo fonti con `point_in_time: true` e ingestione consentita; occorre almeno un componente di costo non endogeno e `market_reference` non può essere l'unico input. L'efficienza resta separata dalla tariffa. Le tre fonti tariffarie EIA appartengono alla stessa famiglia e contano come un solo input. La vintage è `cost-index-1-prereg`, con fonti, hash, cutoff e ambiente documentati.
+
+Fermare la valutazione senza successo se l'holdout è consultato per tuning, se snapshot o date di disponibilità non sono verificabili, se unità o licenze impediscono il confronto, o se l'indice usa solo proxy endogene. Documentare la causa e preregistrare un nuovo test. Revisioni tardive non retrodatano la disponibilità; attendere i target e gli snapshot necessari senza consultare gli esiti per cambiare il criterio.
+
+**APERTO (Lab):** composizione e pesi dell'indice, dettagli del modello non specificati sopra e gestione dei dati mancanti, da fissare prima della valutazione.

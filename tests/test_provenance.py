@@ -127,6 +127,19 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'eiaapi.*duplicate'):
             read_inputs(self.root, accept_revision=True)
 
+    def test_pinned_eia_unit_spelling_and_conversion(self):
+        path = self.root / 'eiaapi'
+        obj = json.loads(path.read_text())
+        for unit in ('cents per kilowatt-hour', 'cents per kilowatthour'):
+            with self.subTest(unit=unit):
+                for row in obj['response']['data']:
+                    row['price-units'] = unit
+                path.write_text(json.dumps(obj))
+                with reference_hashes(self.root):
+                    _, _, rates, _ = read_inputs(self.root)
+                first = obj['response']['data'][0]
+                self.assertAlmostEqual(rates[first['period']], float(first['price']) * 10)
+
     def test_recent_validation(self):
         path = self.root / 'blockchain'
         original = json.loads(path.read_text())

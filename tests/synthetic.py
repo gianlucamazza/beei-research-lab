@@ -34,7 +34,7 @@ def write_sources(root, *, current=True):
             writer.writerow(['World', year, 'Demand', 25000 + 400 * (year - 2010)])
     rates = [{'period': f'{y}-{m:02}', 'stateid': 'US', 'sectorid': 'IND',
               'price': str(5 + .01 * (y - 2012) + .1 * math.sin(m)),
-              'price-units': 'cents per kilowatthour'}
+              'price-units': 'cents per kilowatt-hour'}
              for y in range(2012, 2027) for m in range(1, 13)]
     (root / 'eiaapi').write_text(json.dumps({'response': {'data': rates, 'total': len(rates)}}))
     if current:

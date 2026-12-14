@@ -102,7 +102,8 @@ def read_inputs(root, *, accept_revision=False):
             if date.fromisoformat(month+'-01').strftime('%Y-%m')!=month:
                 raise ValueError(f'invalid month {month}')
             if month in rates: raise ValueError(f'duplicate month {month}')
-            if r['price-units']!='cents per kilowatthour': raise ValueError('price unit changed')
+            if r['price-units'] not in ('cents per kilowatt-hour', 'cents per kilowatthour'):
+                raise ValueError(f"price unit changed: {r['price-units']!r}")
             price=number(r['price'],f'{month} price',positive=True)
             if price is None: raise ValueError(f'missing price for {month}')
             rates[month]=price*10

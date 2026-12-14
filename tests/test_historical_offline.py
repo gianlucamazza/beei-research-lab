@@ -24,7 +24,7 @@ class OfflineTests(unittest.TestCase):
         with (cls.root/'ember').open('w',newline='') as f:
             w=csv.writer(f); w.writerow(['Area','Electricity source','Year','Generation (TWh)'])
             for y in range(2010,2026): w.writerow(['World','Demand',y,20000+(y-2010)*500])
-        data=[{'period':f'{y}-{m:02d}','stateid':'US','sectorid':'IND','price':str(6+(y-2010)*.03+m*.01),'price-units':'cents per kilowatthour'} for y in range(2010,2027) for m in range(1,13)]
+        data=[{'period':f'{y}-{m:02d}','stateid':'US','sectorid':'IND','price':str(6+(y-2010)*.03+m*.01),'price-units':'cents per kilowatt-hour'} for y in range(2010,2027) for m in range(1,13)]
         (cls.root/'eiaapi').write_text(json.dumps({'response':{'data':data}}))
         cls.out=cls.base/'out'
         cls.blockers=[patch('socket.socket.connect',side_effect=AssertionError('network access attempted')),patch('socket.create_connection',side_effect=AssertionError('network access attempted')),patch('socket.getaddrinfo',side_effect=AssertionError('network access attempted')),patch('urllib.request.urlopen',side_effect=AssertionError('network access attempted'))]

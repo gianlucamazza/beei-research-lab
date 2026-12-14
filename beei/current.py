@@ -7,6 +7,9 @@ from .economics import power_gw
 from .ingest import END
 from .provenance import read_snapshot, source_data
 
+RECENT_VINTAGE={'id':'recent-calibration','separate_from':'pilot-1-historical','mutable_sources':True,
+                'note':'Le calibrazioni recenti dell’hashrate provengono da endpoint mobili, sono una vintage distinta dalle ricevute storiche pilot-1 e non le riproducono né modificano.'}
+
 RECENT_SOURCES={
  'mempool':('https://mempool.space/api/v1/mining/hashrate/1y',
             '6dfc77708c589ce49ea285f4d5b0328dc1ade0e283cffe01e954bd7f54f163cd'),

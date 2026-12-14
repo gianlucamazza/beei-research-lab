@@ -1,6 +1,7 @@
 """Descriptive lag tests and expanding-window forecasts; not structural inference."""
 import numpy as np
 from scipy.stats import chi2
+from .ingest import validate_weeks
 
 def expanding_predictions(x,y,origin,target,minimum=156,ridge=1.0,refit=13):
     x,y,origin,target=map(np.asarray,(x,y,origin,target))
@@ -40,6 +41,7 @@ def weekly_loss(actual,baseline,candidate,block=8,draws=3000,seed=713):
             'baseline_sign_accuracy':float((np.sign(actual)==np.sign(baseline)).mean())}
 
 def forecast_scores(rows,target_key='target'):
+    validate_weeks(rows,context='forecast')
     y=np.array([r[target_key] for r in rows])
     d=np.array([r['date'].toordinal() for r in rows])
     td=np.array([r['target_date'].toordinal() for r in rows])
@@ -52,6 +54,8 @@ def forecast_scores(rows,target_key='target'):
     scores={}
     for group,g in [('before_2023',~terminal),('terminal_2023_onward',terminal)]:
         use=g&np.isfinite(forecasts['energy'])
+        if not use.any():
+            raise ValueError(f'forecast {group}: no eligible forecasts; provide at least 156 training weeks and observations in both evaluation periods')
         scores[group]={'start':rows[np.flatnonzero(use)[0]]['date'].isoformat(),
                        'end':rows[np.flatnonzero(use)[-1]]['date'].isoformat(),
                        **{f'{b}_vs_{a}':weekly_loss(y[use],forecasts[a][use],forecasts[b][use])
@@ -67,6 +71,8 @@ def forecast_scores(rows,target_key='target'):
 def lag_test(y,x,lags=4,hac=4):
     # Regress differenced logs on four lagged values of each differenced series.
     n=len(y)
+    if n-lags<=1+2*lags:
+        raise ValueError('lag test: insufficient observations; provide a longer history')
     yy=y[lags:]
     z=np.column_stack([np.ones(n-lags)]+[v[lags-j:n-j] for v in (y,x) for j in range(1,lags+1)])
     fit=np.linalg.lstsq(z,yy,rcond=None)[0]
@@ -87,9 +93,7 @@ def causal_diagnostics(rows):
                '2023_onward':lambda d:d.year>=2023}
     for regime,select in selectors.items():
         r=[v for v in rows if select(v['date'])]
-        # Never silently interpret a gap as a one-week lag.
-        if any((b['date']-a['date']).days!=7 for a,b in zip(r,r[1:])):
-            raise ValueError(f"non-contiguous series for {regime}")
+        validate_weeks(r,context=f'Granger {regime}',minimum=15)
         p,h=(np.diff([t[k] for t in r]) for k in ('price','hash'))
         for label,y,x in [('price_to_hash',h,p),('hash_to_price',p,h)]:
             result.append({'regime':regime,'direction':label,**lag_test(y,x)})
